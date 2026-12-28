@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#11132b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Mrklus Party — 2 Jugadores</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- ================= HOME SCREEN ================= -->
+    <section id="screen-home" class="screen active">
+      <div class="bg-orbs" aria-hidden="true">
+        <span class="orb orb-1"></span>
+        <span class="orb orb-2"></span>
+        <span class="orb orb-3"></span>
+      </div>
+
+      <header class="home-header">
+        <div class="logo-badge">★ 2 JUGADORES • 1 CELULAR ★</div>
+        <h1 class="game-title">
+          <span class="title-mrklus">MRKLUS</span>
+          <span class="title-party">PARTY</span>
+        </h1>
+        <p class="game-subtitle">Tablero épico y minijuegos cara a cara</p>
+      </header>
+
+      <main class="home-actions">
+        <button id="btn-continue" class="btn btn-gold btn-xl hidden">
+          <span class="btn-icon">▶</span>
+          <span class="btn-col">
+            <strong>Continuar Partida</strong>
+            <small id="continue-summary">Turno 1/10</small>
+          </span>
+        </button>
+
+        <button id="btn-new-party" class="btn btn-primary btn-xl">
+          <span class="btn-icon">🎲</span>
+          <span class="btn-col">
+            <strong>Nueva Partida (Tablero)</strong>
+            <small>Estrellas, monedas, eventos y minijuegos</small>
+          </span>
+        </button>
+
+        <button id="btn-freeplay" class="btn btn-secondary btn-lg">
+          <span class="btn-icon">🕹️</span>
+          <span class="btn-col">
+            <strong>Minijuegos Libres</strong>
+            <small>Jugá cualquier minijuego al instante</small>
+          </span>
+        </button>
+
+        <div class="home-row">
+          <button id="btn-stats" class="btn btn-glass">
+            <span>🏆</span> Récords
+          </button>
+          <button id="btn-sound-toggle" class="btn btn-glass">
+            <span id="sound-icon">🔊</span> <span id="sound-label">Sonido</span>
+          </button>
+          <button id="btn-fullscreen" class="btn btn-glass" title="Pantalla completa">
+            <span>⛶</span> Full
+          </button>
+        </div>
+      </main>
+
+      <footer class="home-footer">
+        <p>Poné el celular entre los dos: J1 abajo · J2 arriba (invertido)</p>
+      </footer>
+    </section>
+
+    <!-- ================= SETUP SCREEN ================= -->
+    <section id="screen-setup" class="screen">
+      <header class="top-bar">
+        <button class="btn-back" data-go="home">← Volver</button>
+        <h2>Configurar Partida</h2>
+        <span class="spacer"></span>
+      </header>
+
+      <div class="setup-body scroll-y">
+        <div class="card player-card p1-card">
+          <div class="player-card-head">
+            <span class="pill pill-p1">Jugador 1 (Abajo)</span>
+          </div>
+          <input id="input-p1-name" type="text" maxlength="12" value="Jugador 1" placeholder="Nombre J1" class="text-input" />
+          <div id="p1-avatars" class="avatar-picker"></div>
+        </div>
+
+        <div class="card player-card p2-card">
+          <div class="player-card-head">
+            <span class="pill pill-p2">Jugador 2 (Arriba)</span>
+          </div>
+          <input id="input-p2-name" type="text" maxlength="12" value="Jugador 2" placeholder="Nombre J2" class="text-input" />
+          <div id="p2-avatars" class="avatar-picker"></div>
+        </div>
+
+        <div class="card settings-card">
+          <h3>Duración de la Partida</h3>
+          <div class="chip-group" id="rounds-picker">
+            <button class="chip" data-rounds="5">5 Turnos <small>Rápida</small></button>
+            <button class="chip active" data-rounds="10">10 Turnos <small>Clásica</small></button>
+            <button class="chip" data-rounds="15">15 Turnos <small>Épica</small></button>
+          </div>
+        </div>
+
+        <div class="card settings-card">
+          <h3>Precio de Estrella ⭐</h3>
+          <div class="chip-group" id="star-cost-picker">
+            <button class="chip active" data-cost="10">10 Monedas</button>
+            <button class="chip" data-cost="15">15 Monedas</button>
+            <button class="chip" data-cost="20">20 Monedas</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-cta">
+        <button id="btn-start-match" class="btn btn-gold btn-xl full-width">
+          🎉 ¡Empezar Mrklus Party!
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= FREEPLAY SCREEN ================= -->
+    <section id="screen-freeplay" class="screen">
+      <header class="top-bar">
+        <button class="btn-back" data-go="home">← Volver</button>
+        <h2>Minijuegos Libres</h2>
+        <span class="spacer"></span>
+      </header>
+      <div class="freeplay-hint">
+        Todos los minijuegos usan máximo 2 botones por jugador (4 en simultáneo).
+      </div>
+      <div id="freeplay-grid" class="minigame-grid scroll-y"></div>
+    </section>
+
+    <!-- ================= STATS SCREEN ================= -->
+    <section id="screen-stats" class="screen">
+      <header class="top-bar">
+        <button class="btn-back" data-go="home">← Volver</button>
+        <h2>Récords Locales</h2>
+        <button id="btn-clear-stats" class="btn-danger-sm">Borrar</button>
+      </header>
+      <div id="stats-content" class="stats-body scroll-y"></div>
+    </section>
+
+    <!-- ================= BOARD SCREEN ================= -->
+    <section id="screen-board" class="screen board-screen">
+      <!-- Player 2 Top Bar (Rotated 180° for face-to-face play) -->
+      <div id="board-p2-hud" class="board-hud board-hud-p2 rotated">
+        <div class="hud-identity">
+          <span class="hud-avatar" id="hud-p2-avatar">🦊</span>
+          <div class="hud-meta">
+            <strong id="hud-p2-name">Jugador 2</strong>
+            <div class="hud-stats">
+              <span class="stat-star">⭐ <b id="hud-p2-stars">0</b></span>
+              <span class="stat-coin">🪙 <b id="hud-p2-coins">10</b></span>
+            </div>
+          </div>
+        </div>
+        <div class="hud-action" id="hud-p2-action">
+          <span class="turn-wait">Esperando...</span>
+        </div>
+      </div>
+
+      <!-- Center Board Area -->
+      <div class="board-stage">
+        <div class="board-topbar">
+          <button id="btn-board-menu" class="board-mini-btn">☰ Menú</button>
+          <div class="round-pill">Turno <span id="board-round">1</span>/<span id="board-max-rounds">10</span></div>
+          <div class="star-price-pill">⭐ <span id="board-star-cost">10</span>🪙</div>
+        </div>
+
+        <div class="board-canvas-wrap">
+          <canvas id="board-canvas"></canvas>
+          <div id="board-toast" class="board-toast hidden"></div>
+        </div>
+
+        <!-- Centered Modal for Events / Star Shop / Roulette -->
+        <div id="board-modal" class="board-modal hidden">
+          <div id="board-modal-card" class="board-modal-card">
+            <div id="board-modal-icon" class="modal-icon">⭐</div>
+            <h3 id="board-modal-title">¡Estrella!</h3>
+            <p id="board-modal-text">¿Querés comprar una estrella?</p>
+            <div id="board-modal-buttons" class="modal-buttons"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Player 1 Bottom Bar (Normal orientation) -->
+      <div id="board-p1-hud" class="board-hud board-hud-p1">
+        <div class="hud-identity">
+          <span class="hud-avatar" id="hud-p1-avatar">🐸</span>
+          <div class="hud-meta">
+            <strong id="hud-p1-name">Jugador 1</strong>
+            <div class="hud-stats">
+              <span class="stat-star">⭐ <b id="hud-p1-stars">0</b></span>
+              <span class="stat-coin">🪙 <b id="hud-p1-coins">10</b></span>
+            </div>
+          </div>
+        </div>
+        <div class="hud-action" id="hud-p1-action">
+          <span class="turn-wait">Esperando...</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MINIGAME SCREEN ================= -->
+    <section id="screen-minigame" class="screen minigame-screen">
+      <!-- P2 Controls & Score (Top, rotated 180°) -->
+      <div class="mg-controls mg-controls-p2 rotated">
+        <div class="mg-bar">
+          <span class="mg-player-tag p2-tag"><span id="mg-p2-avatar">🦊</span> <span id="mg-p2-name">J2</span></span>
+          <span class="mg-score" id="mg-p2-score">0</span>
+        </div>
+        <div class="mg-btn-pair" id="mg-p2-buttons">
+          <button class="mg-touch-btn btn-p2-a" data-player="2" data-btn="0">
+            <span class="mg-btn-icon">◀</span>
+            <span class="mg-btn-label">IZQ</span>
+          </button>
+          <button class="mg-touch-btn btn-p2-b" data-player="2" data-btn="1">
+            <span class="mg-btn-icon">▶</span>
+            <span class="mg-btn-label">DER</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Shared Split-Screen Arena -->
+      <div class="mg-arena-wrap">
+        <canvas id="mg-canvas"></canvas>
+
+        <!-- Center HUD Strip (Timer / Pause) -->
+        <div class="mg-center-hud">
+          <button id="btn-mg-exit" class="mg-mini-exit" title="Salir">✕</button>
+          <div id="mg-timer" class="mg-timer hidden">30</div>
+        </div>
+
+        <!-- Intro / Countdown / Result Overlay -->
+        <div id="mg-overlay" class="mg-overlay hidden">
+          <div class="mg-overlay-half rotated" id="mg-overlay-p2"></div>
+          <div class="mg-overlay-divider"></div>
+          <div class="mg-overlay-half" id="mg-overlay-p1"></div>
+        </div>
+      </div>
+
+      <!-- P1 Controls & Score (Bottom, normal) -->
+      <div class="mg-controls mg-controls-p1">
+        <div class="mg-bar">
+          <span class="mg-player-tag p1-tag"><span id="mg-p1-avatar">🐸</span> <span id="mg-p1-name">J1</span></span>
+          <span class="mg-score" id="mg-p1-score">0</span>
+        </div>
+        <div class="mg-btn-pair" id="mg-p1-buttons">
+          <button class="mg-touch-btn btn-p1-a" data-player="1" data-btn="0">
+            <span class="mg-btn-icon">◀</span>
+            <span class="mg-btn-label">IZQ</span>
+          </button>
+          <button class="mg-touch-btn btn-p1-b" data-player="1" data-btn="1">
+            <span class="mg-btn-icon">▶</span>
+            <span class="mg-btn-label">DER</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PODIUM / END MATCH SCREEN ================= -->
+    <section id="screen-podium" class="screen">
+      <div class="podium-wrap scroll-y">
+        <div class="podium-crown">👑</div>
+        <h2 class="podium-title" id="podium-winner-title">¡Ganador!</h2>
+        <p class="podium-subtitle" id="podium-subtitle">Gran partida de Mrklus Party</p>
+
+        <div id="podium-bonus-list" class="bonus-list"></div>
+        <div id="podium-standings" class="standings-list"></div>
+
+        <div class="podium-actions">
+          <button id="btn-rematch" class="btn btn-gold btn-lg full-width">🔄 Revancha</button>
+          <button id="btn-podium-home" class="btn btn-glass btn-lg full-width">🏠 Menú Principal</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
