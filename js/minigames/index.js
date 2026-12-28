@@ -7,6 +7,11 @@
 import { Audio } from '../audio.js';
 import { Storage } from '../storage.js';
 import { PongMinigame } from './pong.js';
+import { PinballMinigame } from './pinball.js';
+import { TronMinigame } from './tron.js';
+import { SpaceDuelMinigame } from './spaceduel.js';
+import { SwordDuelMinigame } from './swordduel.js';
+import { CarRacerMinigame } from './carracer.js';
 import { TugOfWarMinigame } from './tugofwar.js';
 import { SumoMinigame } from './sumo.js';
 import { ReflexMinigame } from './reflex.js';
@@ -15,12 +20,24 @@ import { StarCatchMinigame } from './starcatch.js';
 
 export const MINIGAMES = [
   PongMinigame,
-  TugOfWarMinigame,
+  CarRacerMinigame,
+  PinballMinigame,
+  TronMinigame,
+  SpaceDuelMinigame,
+  SwordDuelMinigame,
   SumoMinigame,
+  TugOfWarMinigame,
   ReflexMinigame,
   MeteorsMinigame,
   StarCatchMinigame,
 ];
+
+const CLASSIC_IDS = new Set(['carracer', 'meteors', 'starcatch']);
+
+export function getMinigameCategory(mg) {
+  if (mg.category) return mg.category;
+  return CLASSIC_IDS.has(mg.id) ? 'classic' : 'pvp';
+}
 
 export function pickRandomMinigame(excludeId = null) {
   const pool = MINIGAMES.filter((m) => m.id !== excludeId);

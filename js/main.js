@@ -8,7 +8,7 @@ import { Storage } from './storage.js';
 import { Audio } from './audio.js';
 import { MultiTouchInput } from './input.js';
 import { BoardController, createInitialMatch } from './board.js';
-import { MINIGAMES, MinigameRunner, pickRandomMinigame } from './minigames/index.js';
+import { MINIGAMES, MinigameRunner, pickRandomMinigame, getMinigameCategory } from './minigames/index.js';
 
 const AVATARS = ['🐸', '🦊', '🐱', '🐼', '👾', '🦄', '🐙', '🦖', '🤖', '🐧', '🦁', '🐵'];
 
@@ -220,6 +220,19 @@ document.getElementById('btn-start-match').addEventListener('click', () => {
 // =====================================================
 // FREEPLAY MINIGAMES SCREEN
 // =====================================================
+let freeplayFilter = 'all';
+
+document.querySelectorAll('#freeplay-filters .filter-pill').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    Audio.play('click');
+    freeplayFilter = btn.dataset.filter;
+    document.querySelectorAll('#freeplay-filters .filter-pill').forEach((b) => {
+      b.classList.toggle('active', b === btn);
+    });
+    renderFreeplay();
+  });
+});
+
 function renderFreeplay() {
   const grid = document.getElementById('freeplay-grid');
   const stats = Storage.getStats();
@@ -229,10 +242,16 @@ function renderFreeplay() {
     2: { name: s.p2Name, avatar: s.p2Avatar },
   };
 
+  const list = MINIGAMES.filter((mg) => {
+    if (freeplayFilter === 'all') return true;
+    return getMinigameCategory(mg) === freeplayFilter;
+  });
+
   grid.innerHTML = '';
-  MINIGAMES.forEach((mg) => {
+  list.forEach((mg) => {
     const rec = stats.perMinigame[mg.id];
-    const playsText = rec ? `${rec.plays} partidas` : 'Nuevo';
+    const playsText = rec ? `${rec.plays} ${rec.plays === 1 ? 'partida' : 'partidas'}` : 'Nuevo';
+    const isPvp = getMinigameCategory(mg) === 'pvp';
     const card = document.createElement('div');
     card.className = 'mg-card';
     card.innerHTML = `
@@ -241,7 +260,7 @@ function renderFreeplay() {
         <h3>${mg.name}</h3>
         <p>${mg.description}</p>
         <div class="mg-card-tags">
-          <span class="tag">${mg.tag}</span>
+          <span class="tag ${isPvp ? 'tag-pvp' : ''}">${isPvp ? '⚔️ PvP Directo' : mg.tag}</span>
           <span class="tag">2+2 botones</span>
           <span class="tag">${playsText}</span>
         </div>
